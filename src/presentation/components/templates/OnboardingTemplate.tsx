@@ -8,15 +8,19 @@ interface OnboardingLayoutProps {
   currentStep: number;
 }
 
-const steps = ['Product', 'Details', 'Payment', 'Confirm'];
+const steps = ['Details', 'Payment', 'Confirm'];
 
 export function OnboardingTemplate({ children, currentStep }: OnboardingLayoutProps) {
+  // Since Product is step 0 on home, and we are here starting at step 1 (Details),
+  // we need to offset the step index for the UI Stepper so it highlights correctly.
+  const uiStep = Math.max(0, currentStep - 1);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="light-content" backgroundColor={colors.neutral[950]} />
       <View style={styles.container}>
         <View style={styles.header}>
-          <StepIndicator currentStep={currentStep} totalSteps={4} labels={steps} />
+          <StepIndicator currentStep={uiStep} totalSteps={3} labels={steps} />
         </View>
         <View style={styles.content}>
           {children}

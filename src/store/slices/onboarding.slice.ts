@@ -12,8 +12,7 @@ interface OnboardingState {
   accountId: string;
   currentStep: number;
   customerInfo: CustomerInfo | null;
-  selectedProduct: Product | null;
-  quantity: number;
+  cart: { product: Product; quantity: number }[];
   paymentToken: string | null;
   acceptanceToken: string | null;
   acceptancePermalink: string | null;
@@ -26,8 +25,7 @@ const initialState: OnboardingState = {
   accountId: Crypto.randomUUID(),
   currentStep: 0,
   customerInfo: null,
-  selectedProduct: null,
-  quantity: 1,
+  cart: [],
   paymentToken: null,
   acceptanceToken: null,
   acceptancePermalink: null,
@@ -52,11 +50,17 @@ const onboardingSlice = createSlice({
     setCustomerInfo(state, action: PayloadAction<CustomerInfo>) {
       state.customerInfo = action.payload;
     },
-    setSelectedProduct(state, action: PayloadAction<Product>) {
-      state.selectedProduct = action.payload;
-    },
-    setQuantity(state, action: PayloadAction<number>) {
-      state.quantity = action.payload;
+    updateCartItem(state, action: PayloadAction<{ product: Product; quantity: number }>) {
+      const { product, quantity } = action.payload;
+      const existingItem = state.cart.find(item => item.product.id === product.id);
+      
+      if (quantity <= 0) {
+        state.cart = state.cart.filter(item => item.product.id !== product.id);
+      } else if (existingItem) {
+        existingItem.quantity = quantity;
+      } else {
+        state.cart.push({ product, quantity });
+      }
     },
     setPaymentToken(state, action: PayloadAction<string>) {
       state.paymentToken = action.payload;
@@ -90,8 +94,7 @@ export const {
   nextStep,
   prevStep,
   setCustomerInfo,
-  setSelectedProduct,
-  setQuantity,
+  updateCartItem,
   setPaymentToken,
   setAcceptanceData,
   setTransactionResult,

@@ -3,24 +3,32 @@ import { View, Text, StyleSheet } from 'react-native';
 import { colors, spacing, borderRadius, typography } from '@presentation/theme';
 import type { Product } from '@domain/entities';
 
-interface TransactionSummaryProps {
+interface CartItem {
   product: Product;
   quantity: number;
 }
 
-export function TransactionSummary({ product, quantity }: TransactionSummaryProps) {
-  const total = product.price * quantity;
+interface TransactionSummaryProps {
+  cart: CartItem[];
+}
+
+export function TransactionSummary({ cart }: TransactionSummaryProps) {
+  const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Order Summary</Text>
       
-      <View style={styles.row}>
-        <Text style={styles.label} numberOfLines={1}>{product.name} (x{quantity})</Text>
-        <Text style={styles.value}>
-          ${(product.price * quantity).toLocaleString('en-US')}
-        </Text>
-      </View>
+      {cart.map((item) => (
+        <View key={item.product.id} style={styles.row}>
+          <Text style={styles.label} numberOfLines={1}>
+            {item.product.name} (x{item.quantity})
+          </Text>
+          <Text style={styles.value}>
+            ${(item.product.price * item.quantity).toLocaleString('en-US')}
+          </Text>
+        </View>
+      ))}
 
       <View style={styles.divider} />
 
