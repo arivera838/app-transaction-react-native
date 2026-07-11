@@ -15,7 +15,6 @@ export default function OnboardingLayout() {
           animation: 'slide_from_right',
         }}
       >
-        <Stack.Screen name="product" />
         <Stack.Screen name="customer-info" />
         <Stack.Screen name="payment" />
         <Stack.Screen name="confirmation" />

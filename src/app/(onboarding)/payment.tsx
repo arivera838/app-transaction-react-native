@@ -21,8 +21,7 @@ export default function PaymentScreen() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { 
-    selectedProduct, 
-    quantity, 
+    cart, 
     customerInfo,
     accountId,
     isProcessing,
@@ -39,8 +38,8 @@ export default function PaymentScreen() {
   }, [dispatch, refetchAcceptance]);
 
   const handlePayment = async (cardData: CardData) => {
-    if (!selectedProduct || !customerInfo) {
-      Alert.alert('Error', 'Missing product or customer information.');
+    if (cart.length === 0 || !customerInfo) {
+      Alert.alert('Error', 'Missing cart items or customer information.');
       return;
     }
 
@@ -69,17 +68,17 @@ export default function PaymentScreen() {
       }));
 
       // 2. Create Transaction via Backend
+      const totalAmount = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+
       const result = await createTransaction({
         accountId,
         type: TransactionType.DEBIT,
-        amount: selectedProduct.price * quantity,
+        amount: totalAmount,
         currency: 'COP', // Set default currency
-        items: [
-          {
-            productId: selectedProduct.id,
-            quantity: quantity,
-          }
-        ],
+        items: cart.map(item => ({
+          productId: item.product.id,
+          quantity: item.quantity,
+        })),
         paymentMethod: {
           type: 'CARD',
           token: paymentToken,
@@ -99,12 +98,12 @@ export default function PaymentScreen() {
     }
   };
 
-  if (!selectedProduct) return null;
+  if (cart.length === 0) return null;
 
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <TransactionSummary product={selectedProduct} quantity={quantity} />
+        <TransactionSummary cart={cart} />
         
         <CreditCardForm 
           onSubmit={handlePayment} 
