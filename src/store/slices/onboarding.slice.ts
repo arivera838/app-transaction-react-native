@@ -1,0 +1,103 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import * as Crypto from 'expo-crypto';
+import type { Product } from '@domain/entities';
+import type { TransactionResponseDto } from '@store/api/transactionApi';
+
+export interface CustomerInfo {
+  email: string;
+  fullName: string;
+}
+
+interface OnboardingState {
+  accountId: string;
+  currentStep: number;
+  customerInfo: CustomerInfo | null;
+  selectedProduct: Product | null;
+  quantity: number;
+  paymentToken: string | null;
+  acceptanceToken: string | null;
+  acceptancePermalink: string | null;
+  transactionResult: TransactionResponseDto | null;
+  isProcessing: boolean;
+  error: string | null;
+}
+
+const initialState: OnboardingState = {
+  accountId: Crypto.randomUUID(),
+  currentStep: 0,
+  customerInfo: null,
+  selectedProduct: null,
+  quantity: 1,
+  paymentToken: null,
+  acceptanceToken: null,
+  acceptancePermalink: null,
+  transactionResult: null,
+  isProcessing: false,
+  error: null,
+};
+
+const onboardingSlice = createSlice({
+  name: 'onboarding',
+  initialState,
+  reducers: {
+    setCurrentStep(state, action: PayloadAction<number>) {
+      state.currentStep = action.payload;
+    },
+    nextStep(state) {
+      state.currentStep = Math.min(state.currentStep + 1, 3);
+    },
+    prevStep(state) {
+      state.currentStep = Math.max(state.currentStep - 1, 0);
+    },
+    setCustomerInfo(state, action: PayloadAction<CustomerInfo>) {
+      state.customerInfo = action.payload;
+    },
+    setSelectedProduct(state, action: PayloadAction<Product>) {
+      state.selectedProduct = action.payload;
+    },
+    setQuantity(state, action: PayloadAction<number>) {
+      state.quantity = action.payload;
+    },
+    setPaymentToken(state, action: PayloadAction<string>) {
+      state.paymentToken = action.payload;
+    },
+    setAcceptanceData(state, action: PayloadAction<{ token: string; permalink: string }>) {
+      state.acceptanceToken = action.payload.token;
+      state.acceptancePermalink = action.payload.permalink;
+    },
+    setTransactionResult(state, action: PayloadAction<TransactionResponseDto>) {
+      state.transactionResult = action.payload;
+      state.isProcessing = false;
+    },
+    setProcessing(state, action: PayloadAction<boolean>) {
+      state.isProcessing = action.payload;
+      if (action.payload) {
+        state.error = null;
+      }
+    },
+    setError(state, action: PayloadAction<string>) {
+      state.error = action.payload;
+      state.isProcessing = false;
+    },
+    resetOnboarding() {
+      return { ...initialState, accountId: Crypto.randomUUID() };
+    },
+  },
+});
+
+export const {
+  setCurrentStep,
+  nextStep,
+  prevStep,
+  setCustomerInfo,
+  setSelectedProduct,
+  setQuantity,
+  setPaymentToken,
+  setAcceptanceData,
+  setTransactionResult,
+  setProcessing,
+  setError,
+  resetOnboarding,
+} = onboardingSlice.actions;
+
+export default onboardingSlice.reducer;
