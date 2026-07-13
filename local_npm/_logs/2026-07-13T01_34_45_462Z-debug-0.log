@@ -5,15 +5,15 @@
 4 silly config load:file:/Users/macuser/Documents/technical-test/mobile-app/.npmrc
 5 silly config load:file:/Users/macuser/.npmrc
 6 silly config load:file:/Users/macuser/.nvm/versions/node/v22.21.1/etc/npmrc
-7 verbose title npm run lint
-8 verbose argv "run" "lint"
-9 verbose logfile logs-max:10 dir:/Users/macuser/Documents/technical-test/mobile-app/local_npm/_logs/2026-07-12T22_23_44_131Z-
-10 verbose logfile /Users/macuser/Documents/technical-test/mobile-app/local_npm/_logs/2026-07-12T22_23_44_131Z-debug-0.log
+7 verbose title npm run test
+8 verbose argv "run" "test"
+9 verbose logfile logs-max:10 dir:/Users/macuser/Documents/technical-test/mobile-app/local_npm/_logs/2026-07-13T01_34_45_462Z-
+10 verbose logfile /Users/macuser/Documents/technical-test/mobile-app/local_npm/_logs/2026-07-13T01_34_45_462Z-debug-0.log
 11 silly logfile start cleaning logs, removing 1 files
 12 silly logfile done cleaning log files
 13 verbose cwd /Users/macuser/Documents/technical-test/mobile-app
 14 verbose os Darwin 25.5.0
 15 verbose node v22.21.1
 16 verbose npm  v11.16.0
-17 verbose exit 1
-18 verbose code 1
+17 verbose exit 0
+18 info ok

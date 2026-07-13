@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/16</span>
+                <span class='fraction'>16/16</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/6</span>
+                <span class='fraction'>6/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/15</span>
+                <span class='fraction'>15/15</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -186,33 +186,29 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -223,15 +219,19 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -272,30 +272,30 @@ export class WompiApiAdapter implements PaymentGatewayPort {
   private readonly apiUrl: string;
   private readonly publicKey: string;
 &nbsp;
-<span class="fstat-no" title="function not covered" >  co</span>nstructor() {
-<span class="cstat-no" title="statement not covered" >    this.apiUrl = ENV.WOMPI_API_URL;</span>
-<span class="cstat-no" title="statement not covered" >    this.publicKey = ENV.WOMPI_PUBLIC_KEY;</span>
+  constructor() {
+    this.apiUrl = ENV.WOMPI_API_URL;
+    this.publicKey = ENV.WOMPI_PUBLIC_KEY;
   }
 &nbsp;
-<span class="fstat-no" title="function not covered" >  as</span>ync getAcceptanceToken(): Promise&lt;AcceptanceData&gt; {
-    const response = <span class="cstat-no" title="statement not covered" >await fetch(`${this.apiUrl}/merchants/${this.publicKey}`);</span>
+  async getAcceptanceToken(): Promise&lt;AcceptanceData&gt; {
+    const response = await fetch(`${this.apiUrl}/merchants/${this.publicKey}`);
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    if (!response.ok) {</span>
-<span class="cstat-no" title="statement not covered" >      throw new Error('Failed to get acceptance token from Wompi');</span>
+    if (!response.ok) {
+      throw new Error('Failed to get acceptance token from Wompi');
     }
 &nbsp;
-    const data: WompiMerchantResponse = <span class="cstat-no" title="statement not covered" >await response.json();</span>
-    const acceptance = <span class="cstat-no" title="statement not covered" >data.data.presigned_acceptance;</span>
+    const data: WompiMerchantResponse = await response.json();
+    const acceptance = data.data.presigned_acceptance;
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    return {</span>
+    return {
       acceptanceToken: acceptance.acceptance_token,
       permalink: acceptance.permalink,
       type: acceptance.type,
     };
   }
 &nbsp;
-<span class="fstat-no" title="function not covered" >  as</span>ync tokenizeCard(cardData: CardData): Promise&lt;TokenizeCardResponse&gt; {
-    const response = <span class="cstat-no" title="statement not covered" >await fetch(`${this.apiUrl}/tokens/cards`, {</span>
+  async tokenizeCard(cardData: CardData): Promise&lt;TokenizeCardResponse&gt; {
+    const response = await fetch(`${this.apiUrl}/tokens/cards`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -310,15 +310,15 @@ export class WompiApiAdapter implements PaymentGatewayPort {
       }),
     });
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    if (!response.ok) {</span>
-      const errorData = <span class="cstat-no" title="statement not covered" >await response.json().catch(<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >null)</span>;</span>
-      const errorMsg = <span class="cstat-no" title="statement not covered" >errorData?.error?.messages?.join(', ') || 'Card tokenization failed';</span>
-<span class="cstat-no" title="statement not covered" >      throw new Error(errorMsg);</span>
+    if (!response.ok) {
+      const errorData = await response.json().catch(() =&gt; null);
+      const errorMsg = errorData?.error?.messages?.join(', ') || 'Card tokenization failed';
+      throw new Error(errorMsg);
     }
 &nbsp;
-    const data: WompiTokenResponse = <span class="cstat-no" title="statement not covered" >await response.json();</span>
+    const data: WompiTokenResponse = await response.json();
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    return {</span>
+    return {
       id: data.data.id,
       status: data.data.status,
     };
@@ -331,7 +331,7 @@ export class WompiApiAdapter implements PaymentGatewayPort {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-07-12T21:53:21.905Z
+                at 2026-07-13T01:36:44.001Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

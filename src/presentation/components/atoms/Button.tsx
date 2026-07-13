@@ -15,6 +15,7 @@ interface ButtonProps {
   className?: string;
   textClassName?: string;
   icon?: React.ReactNode;
+  testID?: string;
 }
 
 const sizeConfig: Record<ButtonSize, { container: string; text: string }> = {
@@ -33,6 +34,7 @@ export function Button({
   className = '',
   textClassName = '',
   icon,
+  testID,
 }: ButtonProps) {
   const { container: sizeContainerClass, text: sizeTextClass } = sizeConfig[size];
   const isDisabled = disabled || loading;
@@ -42,6 +44,7 @@ export function Button({
   if (variant === 'primary') {
     return (
       <Pressable
+        testID={testID}
         onPress={onPress}
         disabled={isDisabled}
         className={`${isDisabled ? 'opacity-50' : 'opacity-100'} active:opacity-85 ${className}`}
@@ -73,6 +76,7 @@ export function Button({
 
   return (
     <Pressable
+      testID={testID}
       onPress={onPress}
       disabled={isDisabled}
       className={`${baseContainerClass} ${sizeContainerClass} ${variantClass} ${isDisabled ? 'opacity-50' : 'opacity-100'} active:opacity-70 ${className}`}

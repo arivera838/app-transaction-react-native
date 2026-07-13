@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/14</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">86.66% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/30</span>
+                <span class='fraction'>26/30</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/14</span>
+                <span class='fraction'>14/14</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -274,30 +274,30 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -360,7 +360,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -469,31 +469,31 @@ interface ProductCardProps {
   onUpdateQuantity: (quantity: number) =&gt; void;
 }
 &nbsp;
-export function <span class="fstat-no" title="function not covered" >ProductCard(</span>{ product, quantity, onUpdateQuantity }: ProductCardProps) {
-  const stockVariant = <span class="cstat-no" title="statement not covered" >product.stock &gt; 10 ? 'success' : product.stock &gt; 0 ? 'warning' : 'danger';</span>
-  const stockLabel = <span class="cstat-no" title="statement not covered" >product.stock &gt; 0 ? `${product.stock} in stock` : 'Out of stock';</span>
+export function ProductCard({ product, quantity, onUpdateQuantity }: ProductCardProps) {
+  const stockVariant = product.stock &gt; 10 ? 'success' : product.stock &gt; 0 ? 'warning' : 'danger';
+  const stockLabel = product.stock &gt; 0 ? `${product.stock} in stock` : 'Out of stock';
 &nbsp;
-  const isSelected = <span class="cstat-no" title="statement not covered" >quantity &gt; 0;</span>
+  const isSelected = quantity &gt; 0;
 &nbsp;
-  const handleCardPress = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    if (quantity === 0 &amp;&amp; product.stock &gt; 0) {</span>
-<span class="cstat-no" title="statement not covered" >      onUpdateQuantity(1);</span>
+  const handleCardPress = () =&gt; {
+    <span class="missing-if-branch" title="else path not taken" >E</span>if (quantity === 0 &amp;&amp; product.stock &gt; 0) {
+      onUpdateQuantity(1);
     }
   };
 &nbsp;
-  const handleIncrement = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    if (quantity &lt; product.stock) {</span>
-<span class="cstat-no" title="statement not covered" >      onUpdateQuantity(quantity + 1);</span>
+  const handleIncrement = () =&gt; {
+    <span class="missing-if-branch" title="else path not taken" >E</span>if (quantity &lt; product.stock) {
+      onUpdateQuantity(quantity + 1);
     }
   };
 &nbsp;
-  const handleDecrement = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    if (quantity &gt; 0) {</span>
-<span class="cstat-no" title="statement not covered" >      onUpdateQuantity(quantity - 1);</span>
+  const handleDecrement = () =&gt; {
+    <span class="missing-if-branch" title="else path not taken" >E</span>if (quantity &gt; 0) {
+      onUpdateQuantity(quantity - 1);
     }
   };
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  return (</span>
+  return (
     &lt;TouchableOpacity
       activeOpacity={0.8}
       disabled={quantity &gt; 0 || product.stock === 0}
@@ -531,7 +531,7 @@ export function <span class="fstat-no" title="function not covered" >ProductCard
                   onPress={handleDecrement}
                   disabled={quantity === 0}
                 &gt;
-                  &lt;View style={[styles.quantityButton, quantity === 0 ? styles.opacity30 : null]}&gt;
+                  &lt;View style={[styles.quantityButton, quantity === 0 ? <span class="branch-0 cbranch-no" title="branch not covered" >styles.opacity30 </span>: null]}&gt;
                     &lt;Text style={styles.quantityButtonText}&gt;-&lt;/Text&gt;
                   &lt;/View&gt;
                 &lt;/TouchableOpacity&gt;
@@ -556,7 +556,7 @@ export function <span class="fstat-no" title="function not covered" >ProductCard
   );
 }
 &nbsp;
-const styles = <span class="cstat-no" title="statement not covered" >StyleSheet.create({</span>
+const styles = StyleSheet.create({
   cardContainer: {
     backgroundColor: '#262626', // bg-neutral-800
     borderRadius: 12, // rounded-xl
@@ -658,7 +658,7 @@ const styles = <span class="cstat-no" title="statement not covered" >StyleSheet.
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-07-12T21:53:21.905Z
+                at 2026-07-13T01:36:44.001Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

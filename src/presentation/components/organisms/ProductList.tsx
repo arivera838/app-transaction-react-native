@@ -29,7 +29,7 @@ export function ProductList({ cart = [], onUpdateQuantity }: ProductListProps) {
   if (isLoading) {
     return (
       <View className="flex-1 justify-center items-center p-5">
-        <ActivityIndicator size="large" color="#6366F1" />
+        <ActivityIndicator testID="loading-indicator" size="large" color="#6366F1" />
       </View>
     );
   }

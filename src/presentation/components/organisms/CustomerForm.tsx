@@ -48,6 +48,7 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
         name="fullName"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
+            testID="full-name-input"
             label="Full Name"
             autoCapitalize="words"
             value={value}
@@ -63,6 +64,7 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
         name="email"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
+            testID="email-input"
             label="Email Address"
             autoCapitalize="none"
             keyboardType="email-address"
@@ -78,6 +80,7 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
 
       <View className="mt-5">
         <Button
+          testID="continue-button"
           title="Continue to Payment"
           onPress={handleSubmit(onSubmit)}
           size="lg"

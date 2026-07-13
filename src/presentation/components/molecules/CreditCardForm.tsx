@@ -86,6 +86,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
             <Text className="text-sm text-neutral-400 mb-2 font-medium">Card Type</Text>
             <View className="flex-row gap-3">
               <Pressable
+                testID="credit-button"
                 onPress={() => !isProcessing && onChange('CREDIT')}
                 className={`flex-1 p-3 rounded-lg border flex-row justify-center items-center ${
                   value === 'CREDIT' ? 'bg-primary-500/20 border-primary-500' : 'bg-neutral-900 border-neutral-700'
@@ -96,6 +97,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
                 </Text>
               </Pressable>
               <Pressable
+                testID="debit-button"
                 onPress={() => !isProcessing && onChange('DEBIT')}
                 className={`flex-1 p-3 rounded-lg border flex-row justify-center items-center ${
                   value === 'DEBIT' ? 'bg-primary-500/20 border-primary-500' : 'bg-neutral-900 border-neutral-700'
@@ -115,6 +117,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
         name="number"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
+            testID="card-number-input"
             label="Card Number"
             keyboardType="numeric"
             maxLength={19}
@@ -136,6 +139,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
         name="cardHolder"
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
+            testID="card-holder-input"
             label="Cardholder Name"
             autoCapitalize="words"
             value={value}
@@ -154,6 +158,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
             name="expMonth"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
+                testID="exp-month-input"
                 label="MM"
                 keyboardType="numeric"
                 maxLength={2}
@@ -173,6 +178,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
             name="expYear"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
+                testID="exp-year-input"
                 label="YY"
                 keyboardType="numeric"
                 maxLength={2}
@@ -191,6 +197,7 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
             name="cvc"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
+                testID="cvc-input"
                 label="CVC"
                 keyboardType="numeric"
                 maxLength={4}
@@ -207,8 +214,9 @@ export function CreditCardForm({ onSubmit, isProcessing, initialData }: CreditCa
 
       <View className="mt-5">
         <Button
+          testID="pay-button"
           title={isProcessing ? 'Processing Payment...' : 'Pay Now'}
-          onPress={handleSubmit(onSubmit)}
+          onPress={handleSubmit(handleFormSubmit)}
           size="lg"
           loading={isProcessing}
         />
