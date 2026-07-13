@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { View, StyleSheet, FlatList, ActivityIndicator, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, FlatList, ActivityIndicator, Text, ScrollView, Pressable } from 'react-native';
 import { ProductCard } from '@presentation/components/molecules/ProductCard';
 import { useGetProductsQuery } from '@store/api/productApi';
 import { spacing, typography, colors, borderRadius } from '@presentation/theme';
@@ -10,7 +10,7 @@ interface ProductListProps {
   onUpdateQuantity: (product: Product, quantity: number) => void;
 }
 
-export function ProductList({ cart, onUpdateQuantity }: ProductListProps) {
+export function ProductList({ cart = [], onUpdateQuantity }: ProductListProps) {
   const { data, isLoading, error } = useGetProductsQuery({ limit: 10 });
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
@@ -28,16 +28,16 @@ export function ProductList({ cart, onUpdateQuantity }: ProductListProps) {
 
   if (isLoading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary[500]} />
+      <View className="flex-1 justify-center items-center p-5">
+        <ActivityIndicator size="large" color="#6366F1" />
       </View>
     );
   }
 
   if (error || !data) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.error}>Failed to load products. Please try again.</Text>
+      <View className="flex-1 justify-center items-center p-5">
+        <Text className="text-base text-danger-400 text-center">Failed to load products. Please try again.</Text>
       </View>
     );
   }
@@ -48,31 +48,31 @@ export function ProductList({ cart, onUpdateQuantity }: ProductListProps) {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.tabsContainer}>
-        <ScrollView 
-          horizontal 
+    <View className="flex-1">
+      <View className="mb-3">
+        <ScrollView
+          horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.tabsScroll}
+          contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
         >
           {categories.map(category => {
             const isSelected = selectedCategory === category;
             return (
-              <TouchableOpacity
+              <Pressable
                 key={category}
-                onPress={() => setSelectedCategory(category)}
                 style={[
-                  styles.tab,
-                  isSelected && styles.tabSelected
+                  styles.categoryPill,
+                  selectedCategory === category ? styles.categoryPillSelected : styles.categoryPillUnselected
                 ]}
+                onPress={() => setSelectedCategory(category)}
               >
                 <Text style={[
-                  styles.tabText,
-                  isSelected && styles.tabTextSelected
+                  styles.categoryText,
+                  selectedCategory === category ? styles.categoryTextSelected : styles.categoryTextUnselected
                 ]}>
                   {category}
                 </Text>
-              </TouchableOpacity>
+              </Pressable>
             );
           })}
         </ScrollView>
@@ -81,7 +81,7 @@ export function ProductList({ cart, onUpdateQuantity }: ProductListProps) {
       <FlatList
         data={filteredItems}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16 }}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <ProductCard
@@ -91,7 +91,7 @@ export function ProductList({ cart, onUpdateQuantity }: ProductListProps) {
           />
         )}
         ListEmptyComponent={
-          <Text style={styles.empty}>No products available at the moment.</Text>
+          <Text style={styles.emptyText}>No products available at the moment.</Text>
         }
       />
     </View>
@@ -99,56 +99,31 @@ export function ProductList({ cart, onUpdateQuantity }: ProductListProps) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  categoryPill: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 9999,
+    marginRight: 8,
   },
-  tabsContainer: {
-    marginBottom: spacing.md,
+  categoryPillSelected: {
+    backgroundColor: '#0ea5e9', // bg-primary-500
   },
-  tabsScroll: {
-    paddingHorizontal: spacing.lg,
-    gap: spacing.sm,
+  categoryPillUnselected: {
+    backgroundColor: '#262626', // bg-neutral-800
   },
-  tab: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: borderRadius.full,
-    backgroundColor: colors.neutral[800],
-    borderWidth: 1,
-    borderColor: colors.neutral[700],
+  categoryText: {
+    fontWeight: '600',
   },
-  tabSelected: {
-    backgroundColor: colors.primary[500],
-    borderColor: colors.primary[500],
+  categoryTextSelected: {
+    color: '#ffffff',
   },
-  tabText: {
-    ...typography.bodySmall,
-    color: colors.neutral[300],
-    fontWeight: '500',
+  categoryTextUnselected: {
+    color: '#a3a3a3', // text-neutral-400
   },
-  tabTextSelected: {
-    color: colors.neutral[0],
-    fontWeight: '700',
-  },
-  list: {
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.lg,
-  },
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: spacing.xl,
-  },
-  error: {
-    ...typography.body,
-    color: colors.danger[400],
+  emptyText: {
+    fontSize: 16, // text-base
+    color: '#a3a3a3', // text-neutral-400
     textAlign: 'center',
-  },
-  empty: {
-    ...typography.body,
-    color: colors.neutral[400],
-    textAlign: 'center',
-    marginTop: spacing.xl,
-  },
+    marginTop: 20, // mt-5
+  }
 });

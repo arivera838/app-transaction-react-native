@@ -99,133 +99,47 @@ export function AnimatedSplash({ onFinish }: AnimatedSplashProps) {
   }));
 
   return (
-    <Animated.View style={[styles.container, animatedOpacityStyle]}>
+    <Animated.View className="absolute inset-0 justify-center items-center z-[999]" style={animatedOpacityStyle}>
       <LinearGradient
-        colors={[colors.neutral[950], colors.neutral[900]]}
-        style={StyleSheet.absoluteFill}
+        colors={['#020617', '#0F172A']}
+        className="absolute inset-0"
       />
       
-      <View style={styles.cardsContainer}>
-        <Animated.View style={[styles.card, styles.card1, animatedCard1Style]}>
+      <View className="w-[240px] h-[160px] justify-center items-center">
+        <Animated.View className="absolute w-[240px] h-[150px] rounded-2xl border shadow-xl shadow-black/30 overflow-hidden border-accent-500 -top-5 -left-5" style={animatedCard1Style}>
           <LinearGradient
-            colors={[colors.accent[500], colors.accent[600]]}
+            colors={['#10B981', '#059669']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={styles.cardGradient}
+            className="absolute inset-0 opacity-90"
           />
         </Animated.View>
 
-        <Animated.View style={[styles.card, styles.card2, animatedCard2Style]}>
+        <Animated.View className="absolute w-[240px] h-[150px] rounded-2xl border shadow-xl shadow-black/30 overflow-hidden border-primary-300 top-0 left-0" style={animatedCard2Style}>
           <LinearGradient
-            colors={[colors.primary[500], colors.primary[700]]}
+            colors={['#6366F1', '#4338CA']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={styles.cardGradient}
+            className="absolute inset-0 opacity-90"
           />
-          <View style={styles.chip} />
-          <View style={styles.contactless} />
+          <View className="absolute top-5 left-5 w-10 h-[30px] rounded-md bg-white/30 border border-white/50" />
+          <View className="absolute top-[25px] right-[25px] w-5 h-5 rounded-full border-2 border-white/40 border-dashed" />
         </Animated.View>
 
-        <Animated.View style={[styles.card, styles.card3, animatedCard3Style]}>
+        <Animated.View className="absolute w-[240px] h-[150px] rounded-2xl border shadow-xl shadow-black/30 overflow-hidden border-neutral-500 top-5 left-5" style={animatedCard3Style}>
           <LinearGradient
-            colors={[colors.neutral[700], colors.neutral[800]]}
+            colors={['#334155', '#1E293B']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={styles.cardGradient}
+            className="absolute inset-0 opacity-90"
           />
         </Animated.View>
       </View>
 
-      <Animated.View style={[styles.textContainer, animatedTextStyle]}>
-        <Animated.Text style={styles.title}>Premium Store</Animated.Text>
-        <Animated.Text style={styles.subtitle}>Fast & Secure Payments</Animated.Text>
+      <Animated.View className="absolute bottom-[100px] items-center" style={animatedTextStyle}>
+        <Animated.Text className="text-3xl font-bold text-white mb-2">Premium Store</Animated.Text>
+        <Animated.Text className="text-base text-primary-300 tracking-widest">Fast & Secure Payments</Animated.Text>
       </Animated.View>
     </Animated.View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    top: 0, left: 0, right: 0, bottom: 0,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 999,
-  },
-  cardsContainer: {
-    width: 240,
-    height: 160,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  card: {
-    position: 'absolute',
-    width: 240,
-    height: 150,
-    borderRadius: 16,
-    borderWidth: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
-    elevation: 10,
-    overflow: 'hidden',
-  },
-  cardGradient: {
-    position: 'absolute',
-    top: 0, left: 0, right: 0, bottom: 0,
-    opacity: 0.9,
-  },
-  card1: {
-    borderColor: colors.accent[500],
-    top: -20,
-    left: -20,
-  },
-  card2: {
-    borderColor: colors.primary[300],
-    top: 0,
-    left: 0,
-  },
-  card3: {
-    borderColor: colors.neutral[500],
-    top: 20,
-    left: 20,
-  },
-  chip: {
-    position: 'absolute',
-    top: 20,
-    left: 20,
-    width: 40,
-    height: 30,
-    borderRadius: 6,
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
-  },
-  contactless: {
-    position: 'absolute',
-    top: 25,
-    right: 25,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.4)',
-    borderStyle: 'dashed',
-  },
-  textContainer: {
-    position: 'absolute',
-    bottom: 100,
-    alignItems: 'center',
-  },
-  title: {
-    ...typography.h1,
-    color: colors.neutral[0],
-    marginBottom: 8,
-  },
-  subtitle: {
-    ...typography.body,
-    color: colors.primary[300],
-    letterSpacing: 1,
-  },
-});

@@ -26,7 +26,7 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
     formState: { errors },
   } = useForm<CustomerInfo>({
     resolver: zodResolver(customerSchema),
-    defaultValues: {
+    values: {
       fullName: initialData?.fullName || '',
       email: initialData?.email || '',
     },
@@ -39,9 +39,9 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
   // or the parent will pass a ref. For simplicity, we just export it.
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Personal Information</Text>
-      <Text style={styles.subtitle}>Please provide your details to complete the purchase.</Text>
+    <View className="bg-neutral-800 p-4 rounded-xl border border-neutral-700">
+      <Text className="text-xl font-bold text-white mb-1">Personal Information</Text>
+      <Text className="text-sm text-neutral-400 mb-5">Please provide your details to complete the purchase.</Text>
 
       <Controller
         control={control}
@@ -49,7 +49,6 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
             label="Full Name"
-            placeholder="John Doe"
             autoCapitalize="words"
             value={value}
             onBlur={onBlur}
@@ -65,14 +64,11 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
         render={({ field: { onChange, onBlur, value } }) => (
           <Input
             label="Email Address"
-            placeholder="john@example.com"
             autoCapitalize="none"
             keyboardType="email-address"
             value={value}
             onBlur={() => {
               onBlur();
-              // Auto submit when leaving email (optional UX enhancement)
-              // handleSubmit(onSubmit)();
             }}
             onChangeText={onChange}
             error={errors.email?.message}
@@ -80,7 +76,7 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
         )}
       />
 
-      <View style={styles.buttonContainer}>
+      <View className="mt-5">
         <Button
           title="Continue to Payment"
           onPress={handleSubmit(onSubmit)}
@@ -90,26 +86,3 @@ export function CustomerForm({ initialData, onSubmit, id }: CustomerFormProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.neutral[800],
-    padding: spacing.lg,
-    borderRadius: borderRadius.xl,
-    borderWidth: 1,
-    borderColor: colors.neutral[700],
-  },
-  title: {
-    ...typography.h3,
-    color: colors.neutral[0],
-    marginBottom: spacing.xs,
-  },
-  subtitle: {
-    ...typography.bodySmall,
-    color: colors.neutral[400],
-    marginBottom: spacing.xl,
-  },
-  buttonContainer: {
-    marginTop: spacing.xl,
-  },
-});

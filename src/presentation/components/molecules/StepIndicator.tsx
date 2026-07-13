@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Animated } from 'react-native';
-import { colors, spacing, typography, borderRadius } from '@presentation/theme';
+import { View, Text, StyleSheet } from 'react-native';
 
 interface StepIndicatorProps {
   currentStep: number;
@@ -11,27 +10,27 @@ interface StepIndicatorProps {
 export function StepIndicator({ currentStep, totalSteps, labels }: StepIndicatorProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.stepsRow}>
+      <View style={styles.row}>
         {Array.from({ length: totalSteps }).map((_, index) => (
           <React.Fragment key={index}>
-            <View style={styles.stepItem}>
+            <View style={styles.stepWrapper}>
               <View
                 style={[
                   styles.circle,
                   index < currentStep
-                    ? styles.completed
+                    ? styles.circleCompleted
                     : index === currentStep
-                      ? styles.active
-                      : styles.pending,
+                      ? styles.circleActive
+                      : styles.circlePending
                 ]}
               >
                 {index < currentStep ? (
-                  <Text style={styles.checkmark}>✓</Text>
+                  <Text style={styles.iconCompleted}>✓</Text>
                 ) : (
                   <Text
                     style={[
-                      styles.stepNumber,
-                      index === currentStep ? styles.activeNumber : styles.pendingNumber,
+                      styles.numberText,
+                      index === currentStep ? styles.numberTextActive : styles.numberTextPending
                     ]}
                   >
                     {index + 1}
@@ -41,8 +40,8 @@ export function StepIndicator({ currentStep, totalSteps, labels }: StepIndicator
               {labels && labels[index] && (
                 <Text
                   style={[
-                    styles.label,
-                    index <= currentStep ? styles.activeLabel : styles.pendingLabel,
+                    styles.labelText,
+                    index <= currentStep ? styles.labelTextActive : styles.labelTextPending
                   ]}
                   numberOfLines={1}
                 >
@@ -53,8 +52,8 @@ export function StepIndicator({ currentStep, totalSteps, labels }: StepIndicator
             {index < totalSteps - 1 && (
               <View
                 style={[
-                  styles.connector,
-                  index < currentStep ? styles.connectorCompleted : styles.connectorPending,
+                  styles.line,
+                  index < currentStep ? styles.lineCompleted : styles.linePending
                 ]}
               />
             )}
@@ -67,15 +66,15 @@ export function StepIndicator({ currentStep, totalSteps, labels }: StepIndicator
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
-  stepsRow: {
+  row: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
-  stepItem: {
+  stepWrapper: {
     alignItems: 'center',
     width: 60,
   },
@@ -86,59 +85,59 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  completed: {
-    backgroundColor: colors.accent[500],
+  circleCompleted: {
+    backgroundColor: '#059669', // accent-500
   },
-  active: {
-    backgroundColor: colors.primary[500],
-    shadowColor: colors.primary[500],
-    shadowOffset: { width: 0, height: 0 },
+  circleActive: {
+    backgroundColor: '#0ea5e9', // primary-500
+    shadowColor: '#0ea5e9',
+    shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.5,
-    shadowRadius: 8,
+    shadowRadius: 15,
     elevation: 5,
   },
-  pending: {
-    backgroundColor: colors.neutral[800],
+  circlePending: {
+    backgroundColor: '#262626', // neutral-800
     borderWidth: 1.5,
-    borderColor: colors.neutral[600],
+    borderColor: '#525252', // neutral-600
   },
-  checkmark: {
-    color: colors.neutral[0],
+  iconCompleted: {
+    color: '#ffffff',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: 'bold',
   },
-  stepNumber: {
+  numberText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: 'bold',
   },
-  activeNumber: {
-    color: colors.neutral[0],
+  numberTextActive: {
+    color: '#ffffff',
   },
-  pendingNumber: {
-    color: colors.neutral[500],
+  numberTextPending: {
+    color: '#737373', // neutral-500
   },
-  connector: {
+  labelText: {
+    fontSize: 12,
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  labelTextActive: {
+    color: '#e5e5e5', // neutral-200
+  },
+  labelTextPending: {
+    color: '#737373', // neutral-500
+  },
+  line: {
     height: 2,
     flex: 1,
     marginTop: 15,
     marginHorizontal: 4,
-    borderRadius: 1,
+    borderRadius: 2,
   },
-  connectorCompleted: {
-    backgroundColor: colors.accent[500],
+  lineCompleted: {
+    backgroundColor: '#059669', // accent-500
   },
-  connectorPending: {
-    backgroundColor: colors.neutral[700],
-  },
-  label: {
-    ...typography.caption,
-    marginTop: spacing.xs,
-    textAlign: 'center',
-  },
-  activeLabel: {
-    color: colors.neutral[200],
-  },
-  pendingLabel: {
-    color: colors.neutral[500],
-  },
+  linePending: {
+    backgroundColor: '#404040', // neutral-700
+  }
 });
