@@ -12,3 +12,4 @@ export { TransactionSummary } from './organisms/TransactionSummary';
 
 export { OnboardingTemplate } from './templates/OnboardingTemplate';
 export { AnimatedSplash } from './templates/AnimatedSplash';
+export { OnboardingBackdrop } from './organisms/OnboardingBackdrop';

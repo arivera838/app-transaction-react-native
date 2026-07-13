@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, SafeAreaView, Platform, StatusBar } from 'react-native';
+import { View, StyleSheet, Platform, StatusBar } from 'react-native';
 import { StepIndicator } from '@presentation/components/molecules/StepIndicator';
 import { colors } from '@presentation/theme';
 
@@ -16,36 +16,15 @@ export function OnboardingTemplate({ children, currentStep }: OnboardingLayoutPr
   const uiStep = Math.max(0, currentStep - 1);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.neutral[950]} />
-      <View style={styles.container}>
-        <View style={styles.header}>
+    <View className="flex-1 bg-neutral-950">
+      <View className="flex-1">
+        <View className="bg-neutral-900 border-b border-neutral-800 pb-2.5 pt-2">
           <StepIndicator currentStep={uiStep} totalSteps={3} labels={steps} />
         </View>
-        <View style={styles.content}>
+        <View className="flex-1">
           {children}
         </View>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: colors.neutral[950],
-    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
-  },
-  container: {
-    flex: 1,
-  },
-  header: {
-    backgroundColor: colors.neutral[900],
-    borderBottomWidth: 1,
-    borderBottomColor: colors.neutral[800],
-    paddingBottom: 10,
-  },
-  content: {
-    flex: 1,
-  },
-});

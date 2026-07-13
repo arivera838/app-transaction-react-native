@@ -21,8 +21,10 @@ interface OnboardingState {
   error: string | null;
 }
 
+const generateId = () => Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+
 const initialState: OnboardingState = {
-  accountId: Crypto.randomUUID(),
+  accountId: generateId(),
   currentStep: 0,
   customerInfo: null,
   cart: [],
@@ -84,7 +86,7 @@ const onboardingSlice = createSlice({
       state.isProcessing = false;
     },
     resetOnboarding() {
-      return { ...initialState, accountId: Crypto.randomUUID() };
+      return { ...initialState, accountId: generateId() };
     },
   },
 });

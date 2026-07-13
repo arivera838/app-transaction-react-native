@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+.eas/
+local_npm/
+dist/
+build/
+ios/
+android/

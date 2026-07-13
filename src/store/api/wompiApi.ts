@@ -60,7 +60,12 @@ export const wompiApi = createApi({
           card_holder: body.cardHolder,
         },
       }),
-      transformResponse: (response: WompiTokenResponse) => response.data.id,
+      transformResponse: (response: any) => {
+        if (!response || !response.data || !response.data.id) {
+          throw new Error(response?.error?.messages || 'Invalid response from payment gateway');
+        }
+        return response.data.id;
+      },
     }),
   }),
 });
